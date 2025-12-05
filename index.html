@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Piece - The Grand Line Awaits</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Pirata+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" type="text/tailwindcss" />
+  </head>
+  <body
+    class="bg-[#1a1a1a] text-[#F1FAEE] overflow-x-hidden leading-relaxed font-['Metal_Mania']"
+  >
+    <!-- Navigation -->
+    <nav
+      class="fixed top-8 left-1/2 -translate-x-1/2 w-[70%] max-w-[1400px] z-[1000] backdrop-blur-[40px] backdrop-saturate-[180%] py-2 border border-white/[0.18] rounded-[50px] shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(212,175,55,0.1)_inset] transition-all duration-300 hover:bg-[#0D1B2A]/50 hover:border-[#D4AF37]/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.6),0_0_0_1px_rgba(212,175,55,0.2)_inset]"
+    >
+      <div class="max-w-full mx-auto px-10 flex justify-between items-center">
+        <div class="nav-logo">
+          <img
+            src="assets/monkey.svg"
+            alt="One Piece Logo"
+            class="h-[45px] w-auto cursor-pointer transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_4px_12px_rgba(212,175,55,0.6)]"
+          />
+        </div>
+
+        <ul class="hidden md:flex list-none gap-8 tracking-widest">
+          <li>
+            <a
+              href="#home"
+              class="text-[#F1FAEE] no-underline font-medium text-[0.95rem] transition-all duration-300 relative uppercase tracking-wide hover:text-[#D4AF37] after:content-[''] after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] after:transition-[width] after:duration-300 hover:after:w-full"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#character"
+              class="text-[#F1FAEE] no-underline font-medium text-[0.95rem] transition-all duration-300 relative uppercase tracking-wide hover:text-[#D4AF37] after:content-[''] after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] after:transition-[width] after:duration-300 hover:after:w-full"
+              >Character</a
+            >
+          </li>
+          <li>
+            <a
+              href="#crew"
+              class="text-[#F1FAEE] no-underline font-medium text-[0.95rem] transition-all duration-300 relative uppercase tracking-wide hover:text-[#D4AF37] after:content-[''] after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] after:transition-[width] after:duration-300 hover:after:w-full"
+              >Crew</a
+            >
+          </li>
+          <li>
+            <a
+              href="#adventure"
+              class="text-[#F1FAEE] no-underline font-medium text-[0.95rem] transition-all duration-300 relative uppercase tracking-wide hover:text-[#D4AF37] after:content-[''] after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] after:transition-[width] after:duration-300 hover:after:w-full"
+              >Adventure</a
+            >
+          </li>
+        </ul>
+        <button
+          class="hidden md:block px-4 py-2 text-black bg-[#DF9E06] rounded-[9px] border-none cursor-pointer text-[1.05rem] transition-all duration-[350ms] hover:bg-[#CEB895]"
+        >
+          <a href="#character">Dive into the Sea</a>
+        </button>
+
+        <!-- Hamburger Menu -->
+        <button
+          class="hamburger flex md:hidden flex-col gap-[5px] bg-transparent border-none cursor-pointer p-2.5 z-[1001]"
+        >
+          <span
+            class="hamburger-line w-[25px] h-[3px] bg-[#F1FAEE] rounded-[3px] transition-all duration-300"
+          ></span>
+          <span
+            class="hamburger-line w-[25px] h-[3px] bg-[#F1FAEE] rounded-[3px] transition-all duration-300"
+          ></span>
+          <span
+            class="hamburger-line w-[25px] h-[3px] bg-[#F1FAEE] rounded-[3px] transition-all duration-300"
+          ></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      class="mobile-menu-overlay fixed top-0 left-0 w-full h-screen bg-gradient-to-br from-[#0D1B2A] to-[#1D3557] z-[999] flex items-center justify-center opacity-0 invisible transition-all duration-400"
+    >
+      <button class="mobile-menu-close hidden">&times;</button>
+      <ul
+        class="mobile-menu list-none flex flex-col gap-8 items-center p-0 m-0"
+      >
+        <li class="opacity-0 translate-y-5 transition-all duration-400">
+          <a
+            href="#home"
+            class="text-[#F1FAEE] no-underline text-[2.5rem] font-semibold tracking-[2px] uppercase transition-all duration-300 relative hover:text-[#D4AF37] after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[3px] after:bg-[#D4AF37] after:transition-[width] after:duration-300 hover:after:w-full"
+            >Home</a
+          >
+        </li>
+        <li class="opacity-0 translate-y-5 transition-all duration-400">
+          <a
+            href="#character"
+            class="text-[#F1FAEE] no-underline text-[2.5rem] font-semibold tracking-[2px] uppercase transition-all duration-300 relative hover:text-[#D4AF37] after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[3px] after:bg-[#D4AF37] after:transition-[width] after:duration-300 hover:after:w-full"
+            >Character</a
+          >
+        </li>
+        <li class="opacity-0 translate-y-5 transition-all duration-400">
+          <a
+            href="#crew"
+            class="text-[#F1FAEE] no-underline text-[2.5rem] font-semibold tracking-[2px] uppercase transition-all duration-300 relative hover:text-[#D4AF37] after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[3px] after:bg-[#D4AF37] after:transition-[width] after:duration-300 hover:after:w-full"
+            >Crew</a
+          >
+        </li>
+        <li class="opacity-0 translate-y-5 transition-all duration-400">
+          <a
+            href="#adventure"
+            class="text-[#F1FAEE] no-underline text-[2.5rem] font-semibold tracking-[2px] uppercase transition-all duration-300 relative hover:text-[#D4AF37] after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[3px] after:bg-[#D4AF37] after:transition-[width] after:duration-300 hover:after:w-full"
+            >Adventure</a
+          >
+        </li>
+        <li class="opacity-0 translate-y-5 transition-all duration-400">
+          <button
+            class="px-10 py-4 text-black bg-[#DF9E06] rounded-[9px] border-none cursor-pointer text-[1.2rem] transition-all duration-[350ms] hover:bg-[#CEB895] mt-4"
+          >
+            Get Started
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Hero Section with Video Background -->
+    <section
+      id="home"
+      class="hero relative h-screen flex items-center justify-center overflow-hidden"
+    >
+      <video
+        class="hero-video absolute min-w-full min-h-full w-auto h-auto z-[1] object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+      >
+        <source
+          src="assets/original-3ad5f293070e9517479107082652a388.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div
+        class="hero-overlay absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[rgba(13,27,42,0.23)] via-[rgba(29,53,87,0.093)] to-[rgba(13,27,42,0.241)] z-[2]"
+      ></div>
+      <div
+        class="hero-content relative z-[3] text-center max-w-[900px] px-5 animate-fade-in-up"
+      >
+        <p
+          class="hero-welcome text-[1.8rem] text-[#0D1B2A] font-normal tracking-[3px] mb-4 opacity-95 uppercase animate-fade-in-up"
+        >
+          Welcome to the World of
+        </p>
+        <div
+          class="hero-logo-container mb-8 animate-fade-in-up"
+          style="animation-duration: 1.2s"
+        >
+          <img
+            src="assets/logo-with-text.svg"
+            alt="One Piece"
+            class="hero-logo w-full max-w-[450px] h-auto mx-auto animate-logo-glow transition-all duration-400 hover:scale-[1.02]"
+          />
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="mouse animate-bounce-custom"></div>
+      </div>
+    </section>
+
+    <section id="character" class="main-character py-20 px-5">
+      <div class="max-w-[1200px] mx-auto">
+        <h3
+          class="text-3xl md:text-4xl lg:text-5xl text-yellow-500 text-center mb-12 font-main"
+        >
+          Main Character
+        </h3>
+        <div class="char-intro flex flex-col gap-8 items-center">
+          <img
+            src="images/luffy2.jpg"
+            alt="Monkey D Luffy"
+            class="object-cover rounded-md w-full max-w-[300px] h-auto"
+          />
+          <div class="luffy-text flex flex-col gap-4 text-center">
+            <p class="font-bold text-yellow-600 text-xl md:text-2xl font-main">
+              Monkey D. Luffy
+            </p>
+            <p
+              class="font-semibold text-neutral-400 font-desc text-sm md:text-base"
+            >
+              a cheerful, brave boy who dreams of becoming the Pirate King.
+            </p>
+            <p
+              class="font-semibold text-neutral-100 font-desc text-sm md:text-base leading-relaxed"
+            >
+              He accidentally eats a "Devil Fruit" called the Gomu Gomu no Mi,
+              which gives him a rubber body — he can stretch like elastic, but
+              he can't swim anymore. He forms his pirate crew, the Straw Hat
+              Pirates, named after his iconic straw hat given to him by his
+              idol, Shanks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Straw Hat Crew Section -->
+    <section
+      id="crew"
+      class="straw-hat-crew py-20 bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f]"
+    >
+      <div class="container max-w-[1400px] mx-auto px-5">
+        <h2
+          class="text-5xl text-center mb-6 text-yellow-500 font-bold font-desc tracking-wide"
+        >
+          The Straw Hat Crew
+        </h2>
+        <p
+          class="text-center text-white/80 text-lg mb-16 max-w-[800px] mx-auto"
+        >
+          Each crewmate has their own dream and joins Luffy's adventure
+        </p>
+
+        <div
+          class="crew-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+        >
+          <!-- Zoro -->
+          <div
+            class="crew-card bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] rounded-xl overflow-hidden border border-yellow-500/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(212,175,55,0.3)] hover:border-yellow-500/60"
+          >
+            <div
+              class="crew-image-container relative overflow-hidden h-[350px]"
+            >
+              <img
+                src="images/wanted-zoro.jpg"
+                alt="Roronoa Zoro"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+            <div class="crew-info p-6">
+              <h3 class="text-2xl font-bold text-yellow-500 mb-2">
+                Roronoa Zoro
+              </h3>
+              <p class="text-white/70 text-sm leading-relaxed">
+                Master swordsman who wants to be the world's best.
+              </p>
+            </div>
+          </div>
+
+          <!-- Nami -->
+          <div
+            class="crew-card bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] rounded-xl overflow-hidden border border-yellow-500/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(212,175,55,0.3)] hover:border-yellow-500/60"
+          >
+            <div
+              class="crew-image-container relative overflow-hidden h-[350px]"
+            >
+              <img
+                src="images/wanted-nami.jpg"
+                alt="Nami"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+            <div class="crew-info p-6">
+              <h3 class="text-2xl font-bold text-yellow-500 mb-2">Nami</h3>
+              <p class="text-white/70 text-sm leading-relaxed">
+                Navigator who dreams of mapping the entire world.
+              </p>
+            </div>
+          </div>
+
+          <!-- Usopp -->
+          <div
+            class="crew-card bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] rounded-xl overflow-hidden border border-yellow-500/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(212,175,55,0.3)] hover:border-yellow-500/60"
+          >
+            <div
+              class="crew-image-container relative overflow-hidden h-[350px]"
+            >
+              <img
+                src="images/wanted1.jpg"
+                alt="Usopp"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+            <div class="crew-info p-6">
+              <h3 class="text-2xl font-bold text-yellow-500 mb-2">Usopp</h3>
+              <p class="text-white/70 text-sm leading-relaxed">
+                Sharpshooter and storyteller who wants to be a brave warrior.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sanji -->
+          <div
+            class="crew-card bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] rounded-xl overflow-hidden border border-yellow-500/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(212,175,55,0.3)] hover:border-yellow-500/60"
+          >
+            <div
+              class="crew-image-container relative overflow-hidden h-[350px]"
+            >
+              <img
+                src="images/wanted2.jpg"
+                alt="Sanji"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+            <div class="crew-info p-6">
+              <h3 class="text-2xl font-bold text-yellow-500 mb-2">Sanji</h3>
+              <p class="text-white/70 text-sm leading-relaxed">
+                Cook who seeks the legendary ocean, All Blue.
+              </p>
+            </div>
+          </div>
+
+          <!-- Chopper -->
+          <div
+            class="crew-card bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] rounded-xl overflow-hidden border border-yellow-500/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(212,175,55,0.3)] hover:border-yellow-500/60"
+          >
+            <div
+              class="crew-image-container relative overflow-hidden h-[350px]"
+            >
+              <img
+                src="images/wanted-boa.jpg"
+                alt="Tony Tony Chopper"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+            <div class="crew-info p-6">
+              <h3 class="text-2xl font-bold text-yellow-500 mb-2">
+                Tony Tony Chopper
+              </h3>
+              <p class="text-white/70 text-sm leading-relaxed">
+                Reindeer doctor who can talk thanks to a Devil Fruit.
+              </p>
+            </div>
+          </div>
+
+          <!-- Robin -->
+          <div
+            class="crew-card bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] rounded-xl overflow-hidden border border-yellow-500/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(212,175,55,0.3)] hover:border-yellow-500/60"
+          >
+            <div
+              class="crew-image-container relative overflow-hidden h-[350px]"
+            >
+              <img
+                src="images/wanted-nico.jpg"
+                alt="Nico Robin"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+            <div class="crew-info p-6">
+              <h3 class="text-2xl font-bold text-yellow-500 mb-2">
+                Nico Robin
+              </h3>
+              <p class="text-white/70 text-sm leading-relaxed">
+                Archaeologist searching for the world's true history.
+              </p>
+            </div>
+          </div>
+
+          <!-- Franky -->
+          <div
+            class="crew-card bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] rounded-xl overflow-hidden border border-yellow-500/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(212,175,55,0.3)] hover:border-yellow-500/60"
+          >
+            <div
+              class="crew-image-container relative overflow-hidden h-[350px]"
+            >
+              <img
+                src="images/wanted-franky.jpg"
+                alt="Franky"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+            <div class="crew-info p-6">
+              <h3 class="text-2xl font-bold text-yellow-500 mb-2">Franky</h3>
+              <p class="text-white/70 text-sm leading-relaxed">
+                Cyborg shipwright who built their ship, the Thousand Sunny.
+              </p>
+            </div>
+          </div>
+
+          <!-- Brook -->
+          <div
+            class="crew-card bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] rounded-xl overflow-hidden border border-yellow-500/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(212,175,55,0.3)] hover:border-yellow-500/60"
+          >
+            <div
+              class="crew-image-container relative overflow-hidden h-[350px]"
+            >
+              <img
+                src="images/wanted1.jpg"
+                alt="Brook"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+            <div class="crew-info p-6">
+              <h3 class="text-2xl font-bold text-yellow-500 mb-2">Brook</h3>
+              <p class="text-white/70 text-sm leading-relaxed">
+                Skeleton musician who came back to life.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adventure" class="w-full bg-black text-white py-20">
+      <div class="mx-auto max-w-6xl px-4 md:px-6">
+        <!-- Header -->
+        <header
+          class="text-center flex items-center justify-center flex-col max-w-4xl mx-auto"
+        >
+          <h2
+            class="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 font-main"
+          >
+            Luffy's Grand Adventure
+          </h2>
+          <p
+            class="mx-auto max-w-3xl text-white/80 leading-relaxed mb-8 text-sm md:text-base font-desc px-4"
+          >
+            Monkey D. Luffy and his fearless Straw Hat crew sail across the
+            unpredictable Grand Line in search of the legendary treasure, One
+            Piece. Battling fierce pirates, marines, and mythical seas, they
+            chase their dreams with unshakable courage, unbreakable bonds, and
+            laughter that echoes through every storm they conquer together.
+          </p>
+
+          <img
+            class="w-full max-md:max-w-[200px] max-w-[500px] md:max-w-[600px] lg:max-w-[700px] ring-1 ring-white/10 shadow-2xl object-cover -rotate-90 rounded-lg"
+            src="images/adv.jpg"
+            alt="Luffy silhouette over the sea"
+          />
+        </header>
+      </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section
+      id="treasure"
+      class="quote-section py-28 bg-black relative overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[radial-gradient(circle,rgba(230,57,70,0.1)_2px,transparent_2px)] before:bg-[length:60px_60px] before:opacity-50"
+    >
+      <div class="container max-w-[1200px] mx-auto px-5">
+        <blockquote class="quote relative max-w-[800px] mx-auto text-center">
+          <p
+            class="text-[1.8rem] italic leading-[1.9] font-['Playfair_Display'] mb-6 text-white font-normal"
+          >
+            "I don't want to conquer anything. I just think the guy with the
+            most freedom in this whole ocean is the Pirate King!"
+          </p>
+          <cite
+            class="text-[1.1rem] text-[#F4A261] font-semibold not-italic tracking-wide"
+            >- Monkey D. Luffy</cite
+          >
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Enquiry Section -->
+    <section
+      id="enquiry"
+      class="enquiry-section py-24 bg-[#1a1a1a] relative overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[radial-gradient(circle_at_20%_50%,rgba(212,175,55,0.05)_0%,transparent_50%),radial-gradient(circle_at_80%_80%,rgba(230,57,70,0.05)_0%,transparent_50%)] before:pointer-events-none"
+    >
+      <div class="container max-w-[1200px] mx-auto px-5">
+        <div class="enquiry-content relative max-w-[900px] mx-auto">
+          <div class="enquiry-header text-center mb-12">
+            <h2
+              class="section-title font-['Playfair_Display'] text-5xl mb-4 tracking-wide text-white font-black relative pb-6 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-[100px] after:h-1 after:bg-gradient-to-r after:from-[#E63946] after:to-[#F4A261] after:rounded-sm after:shadow-[0_0_20px_rgba(230,57,70,0.5)]"
+            >
+              Join Our Crew
+            </h2>
+            <p
+              class="enquiry-subtitle text-[1.1rem] text-[#F1FAEE] leading-[1.8] max-w-[700px] mx-auto opacity-90"
+            >
+              Ready to set sail on the greatest adventure? Fill out this form to
+              join the Straw Hat Pirates and pursue your dreams across the Grand
+              Line!
+            </p>
+          </div>
+
+          <form
+            class="enquiry-form bg-[#1D3557]/40 backdrop-blur-[10px] border border-[#D4AF37]/20 rounded-[20px] p-12 shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
+            action="https://formspree.io/f/myzrpjpy"
+            method="POST"
+          >
+            <div class="form-row grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+              <div class="form-group relative flex flex-col">
+                <label
+                  for="pirate-name"
+                  class="text-[0.95rem] font-semibold text-[#D4AF37] mb-3 tracking-wide uppercase"
+                  >Pirate Name *</label
+                >
+                <input
+                  type="text"
+                  id="pirate-name"
+                  name="pirate-name"
+                  placeholder="Enter your pirate alias"
+                  required
+                  class="w-full py-4 pl-12 pr-4 bg-[#0D1B2A]/60 border-2 border-[#D4AF37]/30 rounded-xl text-[#F1FAEE] text-base transition-all duration-300 outline-none placeholder:text-[#F1FAEE]/50 focus:border-[#D4AF37] focus:bg-[#0D1B2A]/80 focus:shadow-[0_0_0_3px_rgba(212,175,55,0.1)]"
+                />
+                <span
+                  class="form-icon absolute left-4 top-[3.2rem] text-xl pointer-events-none"
+                  >👤</span
+                >
+              </div>
+
+              <div class="form-group relative flex flex-col">
+                <label
+                  for="devil-fruit"
+                  class="text-[0.95rem] font-semibold text-[#D4AF37] mb-3 tracking-wide uppercase"
+                  >Devil Fruit Power</label
+                >
+                <select
+                  id="devil-fruit"
+                  name="devil-fruit"
+                  class="w-full py-4 pl-12 pr-12 bg-[#0D1B2A]/60 border-2 border-[#D4AF37]/30 rounded-xl text-[#F1FAEE] text-base transition-all duration-300 outline-none cursor-pointer appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2212%22%20height=%2212%22%20viewBox=%220%200%2012%2012%22%3E%3Cpath%20fill=%22%23D4AF37%22%20d=%22M6%209L1%204h10z%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_1rem_center] focus:border-[#D4AF37] focus:bg-[#0D1B2A]/80 focus:shadow-[0_0_0_3px_rgba(212,175,55,0.1)]"
+                >
+                  <option value="">Select your power</option>
+                  <option value="paramecia">Paramecia Type</option>
+                  <option value="zoan">Zoan Type</option>
+                  <option value="logia">Logia Type</option>
+                  <option value="none">No Devil Fruit</option>
+                </select>
+                <span
+                  class="form-icon absolute left-4 top-[3.2rem] text-xl pointer-events-none"
+                  >🍎</span
+                >
+              </div>
+            </div>
+
+            <div class="form-group full-width mb-8 relative flex flex-col">
+              <label
+                for="dream"
+                class="text-[0.95rem] font-semibold text-[#D4AF37] mb-3 tracking-wide uppercase"
+                >What’s your Dream to Chase?</label
+              >
+              <textarea
+                id="dream"
+                name="dream"
+                rows="5"
+                placeholder="Tell us about your ultimate dream... (Becoming Pirate King, finding All Blue, mapping the world, etc.)"
+                required
+                class="w-full py-4 pl-12 pr-4 bg-[#0D1B2A]/60 border-2 border-[#D4AF37]/30 rounded-xl text-[#F1FAEE] text-base transition-all duration-300 outline-none resize-y min-h-[120px] placeholder:text-[#F1FAEE]/50 focus:border-[#D4AF37] focus:bg-[#0D1B2A]/80 focus:shadow-[0_0_0_3px_rgba(212,175,55,0.1)]"
+              ></textarea>
+              <span
+                class="form-icon textarea-icon absolute left-4 top-[3.5rem] text-xl pointer-events-none"
+                >⭐</span
+              >
+            </div>
+
+            <div class="form-group full-width mb-8 relative flex flex-col">
+              <label
+                for="skills"
+                class="text-[0.95rem] font-semibold text-[#D4AF37] mb-3 tracking-wide uppercase"
+                >Send a Message to Captain Luffy!</label
+              >
+              <textarea
+                id="skills"
+                name="skills"
+                rows="4"
+                placeholder="Describe your combat abilities, navigation skills, cooking expertise, or any other talents..."
+                class="w-full py-4 pl-12 pr-4 bg-[#0D1B2A]/60 border-2 border-[#D4AF37]/30 rounded-xl text-[#F1FAEE] text-base transition-all duration-300 outline-none resize-y min-h-[120px] placeholder:text-[#F1FAEE]/50 focus:border-[#D4AF37] focus:bg-[#0D1B2A]/80 focus:shadow-[0_0_0_3px_rgba(212,175,55,0.1)]"
+              ></textarea>
+              <span
+                class="form-icon textarea-icon absolute left-4 top-[3.5rem] text-xl pointer-events-none"
+                >⚔️</span
+              >
+            </div>
+
+            <div class="form-row grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+              <div
+                class="form-group checkbox-group flex flex-row items-center gap-3"
+              >
+                <input
+                  type="checkbox"
+                  id="terms"
+                  name="terms"
+                  required
+                  class="w-5 h-5 cursor-pointer accent-[#D4AF37]"
+                />
+                <label
+                  for="terms"
+                  class="m-0 text-[0.9rem] normal-case font-medium text-[#F1FAEE] cursor-pointer"
+                  >I accept the Pirate's Code *</label
+                >
+              </div>
+            </div>
+
+            <div class="form-actions flex gap-6 justify-center mt-10">
+              <button
+                type="submit"
+                class="form-submit flex items-center gap-3 px-10 py-4 text-[1.1rem] font-bold bg-gradient-to-br from-[#D4AF37] to-[#b8941f] text-[#0D1B2A] border-none rounded-xl cursor-pointer transition-all duration-300 shadow-[0_4px_15px_rgba(212,175,55,0.3)] hover:-translate-y-[2px] hover:shadow-[0_6px_20px_rgba(212,175,55,0.5)]"
+              >
+                <span>Send Message!</span>
+                <span
+                  class="btn-icon text-[1.3rem] transition-transform duration-300 hover:rotate-[20deg]"
+                  >⚓</span
+                >
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-[#101011] py-12 border-t-4 border-t-[#6e6969]">
+      <div
+        class="container max-w-[1200px] mx-auto px-5 flex justify-between items-center flex-wrap gap-4"
+      >
+        <p class="text-white/80 text-[0.9rem]">
+          &copy; 2025 One Piece Fan Page. Set sail for adventure!
+        </p>
+        <div class="footer-links flex gap-8">
+          <a
+            href="#"
+            class="text-white/70 no-underline transition-colors duration-300 text-[0.9rem] uppercase tracking-wide hover:text-[#F4A261]"
+            >Privacy</a
+          >
+          <a
+            href="#"
+            class="text-white/70 no-underline transition-colors duration-300 text-[0.9rem] uppercase tracking-wide hover:text-[#F4A261]"
+            >Terms</a
+          >
+          <a
+            href="#"
+            class="text-white/70 no-underline transition-colors duration-300 text-[0.9rem] uppercase tracking-wide hover:text-[#F4A261]"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="index.js"></script>
+  </body>
+</html>
